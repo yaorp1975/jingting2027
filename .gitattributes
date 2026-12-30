@@ -1,0 +1,15 @@
+# 统一按 LF 检入/检出，避免 Windows 上 core.autocrlf 把脚本改成 CRLF
+* text=auto eol=lf
+
+# 二进制资源
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.keystore binary
+*.mp3 binary
+*.flac binary
+*.wav binary
+*.ogg binary
+*.m4a binary
+*.aac binary

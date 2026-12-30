@@ -1,0 +1,51 @@
+{
+  "name": "jingting2027",
+  "productName": "静听2027",
+  "version": "1.0.0",
+  "description": "静听2027 — 经典千千静听风格音乐播放器",
+  "main": "src/main.js",
+  "author": "JingTing",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "44.4.5",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.jingting.player2027",
+    "productName": "静听2027",
+    "copyright": "Copyright © 2027 JingTing",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "asar": true,
+    "compression": "normal",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "静听2027-${version}-portable.${ext}",
+      "signAndEditExecutable": true
+    },
+    "portable": {
+      "artifactName": "静听2027.exe",
+      "requestExecutionLevel": "user"
+    }
+  }
+}

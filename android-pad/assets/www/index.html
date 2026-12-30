@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="pad">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' file: blob:; img-src 'self' data: file:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>静听2027</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="android.css">
+<link rel="stylesheet" href="pad.css">
+</head>
+<body>
+<!-- SVG icon sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.9.9 0 0 0 1.37.77l11.2-6.8a.9.9 0 0 0 0-1.54l-11.2-6.8A.9.9 0 0 0 8 5.2z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.2"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M7 6h2.4v12H7zM18 6.6v10.8a.8.8 0 0 1-1.25.66L9.2 12.66a.8.8 0 0 1 0-1.32l7.55-5.4A.8.8 0 0 1 18 6.6z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M14.6 6H17v12h-2.4zM6 6.6v10.8a.8.8 0 0 0 1.25.66l7.55-5.4a.8.8 0 0 0 0-1.32l-7.55-5.4A.8.8 0 0 0 6 6.6z"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.2c.4 0 .78.16 1.06.44L11.3 7h8.2A1.5 1.5 0 0 1 21 8.5V10H3V6.5zM3 11.5h18l-1.55 6.95A1.6 1.6 0 0 1 17.9 19.6H6.1a1.6 1.6 0 0 1-1.55-1.15L3 11.5z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 11.2h14v1.6H5z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M15.8 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M15.8 9.4l5 5.2M20.8 9.4l-5 5.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16v1.8H4zM4 11.1h16v1.8H4zM4 16.2h10v1.8H4z"/></symbol>
+  <symbol id="i-spectrum" viewBox="0 0 24 24"><path d="M4 13h2.6v7H4zM8.6 9h2.6v11H8.6zM13.2 5h2.6v15h-2.6zM17.8 10h2.6v10h-2.6z"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></symbol>
+  <symbol id="i-repeat1" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/><path d="M11.2 9.4h1.8v5.6h-1.6v-4.1l-1 .5-.3-1.2z"/></symbol>
+  <symbol id="i-order" viewBox="0 0 24 24"><path d="M4 6h10v1.8H4zM4 11.1h10v1.8H4zM4 16.2h7v1.8H4zM16.4 8.6 21 12l-4.6 3.4z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.2c2.1 0 3.5 1.2 4.7 3M14.7 15c1 1.2 2.2 2 3.7 2H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 17h3.2c2.1 0 3.5-1.2 4.7-3M14.7 9c1-1.2 2.2-2 3.7-2H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17.4 4.4 20 7l-2.6 2.6M17.4 14.4 20 17l-2.6 2.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 4v10m0 0l-4.2-4.2M12 14l4.2-4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.5 16.5v2.2c0 .9.7 1.6 1.6 1.6h11.8c.9 0 1.6-.7 1.6-1.6v-2.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="app">
+  <!-- ===== 标题栏 ===== -->
+  <header id="titlebar">
+    <div class="title-drag">
+      <div class="brand">
+        <span class="brand-logo"><svg class="ic"><use href="#i-note"></use></svg></span>
+        <span class="brand-name">静听2027</span>
+        <span class="brand-sub">JINGTING&nbsp;PLAYER</span>
+      </div>
+      <div class="title-track" id="titleTrack">静听2027 · 让音乐静下来</div>
+    </div>
+    <div class="win-btns">
+      <button id="btnPin" class="win-btn" title="窗口置顶"><svg class="ic"><use href="#i-pin"></use></svg></button>
+      <button id="btnMin" class="win-btn" title="最小化"><svg class="ic"><use href="#i-min"></use></svg></button>
+      <button id="btnClose" class="win-btn win-close" title="关闭"><svg class="ic"><use href="#i-close"></use></svg></button>
+    </div>
+  </header>
+
+  <!-- ===== 主舞台 ===== -->
+  <main id="stage">
+    <div class="stage-bg" aria-hidden="true"><i class="beam beam-1"></i><i class="beam beam-2"></i><i class="glow glow-1"></i><i class="glow glow-2"></i></div>
+
+    <div class="now-bar">
+      <div class="now-left">
+        <span class="disc" id="disc"><span class="disc-ring"></span></span>
+        <div class="now-text">
+          <div class="now-title" id="nowTitle">静听2027</div>
+          <div class="now-artist" id="nowArtist">把音乐文件拖进窗口，开始播放</div>
+        </div>
+      </div>
+      <div class="now-right">
+        <span class="chip" id="chipFormat">—</span>
+        <span class="chip chip-ghost" id="chipSize">—</span>
+      </div>
+    </div>
+
+    <section id="lyricsWrap">
+      <div id="lyricsView" class="lyrics-view">
+        <div id="lyricsTrack" class="lyrics-track"></div>
+      </div>
+      <div id="lyricsEmpty" class="lyrics-empty">
+        <div class="le-icon"><svg class="ic"><use href="#i-note"></use></svg></div>
+        <div class="le-title" id="leTitle">暂无歌词</div>
+        <div class="le-sub" id="leSub">将同名 <b>.lrc</b> 歌词文件拖入窗口，即可同步显示</div>
+      </div>
+    </section>
+
+    <canvas id="spectrum" aria-hidden="true"></canvas>
+  </main>
+
+  <!-- ===== 进度条 ===== -->
+  <div id="progressRow">
+    <span id="timeCur" class="time">00:00</span>
+    <div id="seekBar" class="track-bar" title="点击或拖动调整进度">
+      <div class="bar-bg"></div>
+      <div id="seekBuffer" class="bar-buffer"></div>
+      <div id="seekFill" class="bar-fill"></div>
+      <div id="seekKnob" class="bar-knob"></div>
+    </div>
+    <span id="timeTotal" class="time">00:00</span>
+    <button id="btnSpectrum" class="mini-toggle active" title="显示 / 隐藏频谱"><svg class="ic"><use href="#i-spectrum"></use></svg></button>
+  </div>
+
+  <!-- ===== 控制栏 ===== -->
+  <div id="controls">
+    <div class="ctrl-left">
+      <button class="gloss-btn" id="btnPrev" title="上一首"><svg class="ic"><use href="#i-prev"></use></svg></button>
+      <button class="gloss-btn btn-play" id="btnPlay" title="播放 / 暂停（空格）"><svg class="ic" id="iconPlay"><use href="#i-play"></use></svg></button>
+      <button class="gloss-btn" id="btnStop" title="停止"><svg class="ic"><use href="#i-stop"></use></svg></button>
+      <button class="gloss-btn" id="btnNext" title="下一首"><svg class="ic"><use href="#i-next"></use></svg></button>
+    </div>
+    <div class="ctrl-mid">
+      <button class="pill-btn" id="btnMode" title="播放模式"><svg class="ic"><use id="modeIconUse" href="#i-repeat"></use></svg><span id="modeText">列表循环</span></button>
+      <button class="pill-btn" id="btnOpen" title="打开音乐文件（Ctrl+O）"><svg class="ic"><use href="#i-open"></use></svg><span>打开</span></button>
+    </div>
+    <div class="ctrl-right">
+      <button id="btnMute" class="vol-btn" title="静音"><svg class="ic" id="iconVol"><use href="#i-volume"></use></svg></button>
+      <div id="volBar" class="track-bar vol-track" title="音量（↑ / ↓）">
+        <div class="bar-bg"></div>
+        <div id="volFill" class="bar-fill"></div>
+        <div id="volKnob" class="bar-knob"></div>
+      </div>
+      <span id="volVal" class="vol-val">80%</span>
+      <button class="pill-btn active" id="btnList" title="显示 / 隐藏播放列表"><svg class="ic"><use href="#i-list"></use></svg><span>列表</span></button>
+    </div>
+  </div>
+
+  <!-- ===== 播放列表 ===== -->
+  <section id="playlist">
+    <div class="pl-head">
+      <span class="pl-title">播放列表</span>
+      <span class="pl-count" id="plCount">共 0 首</span>
+      <div class="pl-actions">
+        <button id="plAdd" class="pl-btn">＋ 添加</button>
+        <button id="plDel" class="pl-btn">× 删除</button>
+        <button id="plClear" class="pl-btn">清空</button>
+      </div>
+    </div>
+    <div class="pl-cols">
+      <span class="c-idx">#</span>
+      <span class="c-title">歌曲</span>
+      <span class="c-artist">歌手</span>
+      <span class="c-fmt">格式</span>
+      <span class="c-dur">时长</span>
+      <span class="c-del"></span>
+    </div>
+    <div class="pl-body" id="plBody">
+      <div id="plRows"></div>
+      <div class="pl-empty" id="plEmpty">列表空空如也 —— 把音乐文件或文件夹拖进窗口吧</div>
+    </div>
+  </section>
+
+  <!-- ===== HUD 遮罩 ===== -->
+  <div id="toast" class="toast"></div>
+  <div id="dropMask" class="drop-mask">
+    <div class="drop-inner">
+      <svg class="ic drop-ic"><use href="#i-drop"></use></svg>
+      <div class="drop-title">松开鼠标，添加到静听2027</div>
+      <div class="drop-sub">支持 MP3 / WAV / FLAC / OGG / M4A / AAC 及同名 .lrc 歌词文件</div>
+    </div>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+</div>
+
+<script src="lrc.js"></script>
+<script src="android-bridge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

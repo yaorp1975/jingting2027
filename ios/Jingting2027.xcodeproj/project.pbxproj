@@ -1,0 +1,287 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9BB0830A72EE5E6E35BD22F6 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F604129F98DC190AADF5C0E /* AppDelegate.swift */; };
+		B611FD969DD80FD621BE02ED /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAE4126585311F45004CF4F5 /* SceneDelegate.swift */; };
+		967147CD26104AB0AF3DD6DE /* PlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFDC5610975F8C99D0D5B8B4 /* PlayerViewController.swift */; };
+		05B420CD17F48D8E9A34762D /* Bridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A89A061E84B1E33A7254CF /* Bridge.swift */; };
+		6C04E6E000F0E827ABFF965C /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A815CC09E4B3B2C446C15B9 /* AudioEngine.swift */; };
+		3E36ADAC1DFE0F35AF214425 /* PlaybackCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F6CD7CCF19D4AE7FA2424E /* PlaybackCoordinator.swift */; };
+		85B6CE2F10136AE702FA7C7A /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D06EC3BAE27B9F21FF454A0 /* Library.swift */; };
+		9C3CE5CED54D9CC396022AD2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1530180EA2094A5A62A580B3 /* Assets.xcassets */; };
+		4AE744FD9A4DA6E07AAECE84 /* www in Resources */ = {isa = PBXBuildFile; fileRef = 433FA13D7403DA9588D5EA77 /* www */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		21F229FFCAFE6F52D71102D8 /* Jingting2027.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Jingting2027.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C3B42F98E1EC9730112B90ED /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1530180EA2094A5A62A580B3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		433FA13D7403DA9588D5EA77 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; path = www; sourceTree = "<group>"; };
+		8F604129F98DC190AADF5C0E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		AAE4126585311F45004CF4F5 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		EFDC5610975F8C99D0D5B8B4 /* PlayerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViewController.swift; sourceTree = "<group>"; };
+		30A89A061E84B1E33A7254CF /* Bridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bridge.swift; sourceTree = "<group>"; };
+		9A815CC09E4B3B2C446C15B9 /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
+		B7F6CD7CCF19D4AE7FA2424E /* PlaybackCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackCoordinator.swift; sourceTree = "<group>"; };
+		9D06EC3BAE27B9F21FF454A0 /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4FE3F461A3629BED9B775A56 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		65A79D788F639D8AC7AC3E60 = {
+			isa = PBXGroup;
+			children = (
+				D3BB0D63DEF8D0E011B7FE5A /* Jingting2027 */,
+				099B1671EA0878DF8ADAF168 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D3BB0D63DEF8D0E011B7FE5A /* Jingting2027 */ = {
+			isa = PBXGroup;
+			children = (
+				8F604129F98DC190AADF5C0E /* AppDelegate.swift */,
+				AAE4126585311F45004CF4F5 /* SceneDelegate.swift */,
+				EFDC5610975F8C99D0D5B8B4 /* PlayerViewController.swift */,
+				30A89A061E84B1E33A7254CF /* Bridge.swift */,
+				9A815CC09E4B3B2C446C15B9 /* AudioEngine.swift */,
+				B7F6CD7CCF19D4AE7FA2424E /* PlaybackCoordinator.swift */,
+				9D06EC3BAE27B9F21FF454A0 /* Library.swift */,
+				1530180EA2094A5A62A580B3 /* Assets.xcassets */,
+				433FA13D7403DA9588D5EA77 /* www */,
+				C3B42F98E1EC9730112B90ED /* Info.plist */,
+			);
+			path = Jingting2027;
+			sourceTree = "<group>";
+		};
+		099B1671EA0878DF8ADAF168 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				21F229FFCAFE6F52D71102D8 /* Jingting2027.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		681EBA39DD94FA20207A1D9D /* Jingting2027 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C648379073406FEDD72AAAA9 /* Build configuration list for PBXNativeTarget "Jingting2027" */;
+			buildPhases = (
+				19D0A967ADB6540F20F192D8 /* Sources */,
+				4FE3F461A3629BED9B775A56 /* Frameworks */,
+				E8A2BF4B46F0B798767CF5F0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Jingting2027;
+			productName = Jingting2027;
+			productReference = 21F229FFCAFE6F52D71102D8 /* Jingting2027.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E58584D38AFA97E617219F9A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					681EBA39DD94FA20207A1D9D = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 38B5D8AC19BB70C6D2C06A13 /* Build configuration list for PBXProject "Jingting2027" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 65A79D788F639D8AC7AC3E60;
+			productRefGroup = 099B1671EA0878DF8ADAF168 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				681EBA39DD94FA20207A1D9D /* Jingting2027 */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E8A2BF4B46F0B798767CF5F0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9C3CE5CED54D9CC396022AD2 /* Assets.xcassets in Resources */,
+				4AE744FD9A4DA6E07AAECE84 /* www in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		19D0A967ADB6540F20F192D8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9BB0830A72EE5E6E35BD22F6 /* AppDelegate.swift in Sources */,
+				B611FD969DD80FD621BE02ED /* SceneDelegate.swift in Sources */,
+				967147CD26104AB0AF3DD6DE /* PlayerViewController.swift in Sources */,
+				05B420CD17F48D8E9A34762D /* Bridge.swift in Sources */,
+				6C04E6E000F0E827ABFF965C /* AudioEngine.swift in Sources */,
+				3E36ADAC1DFE0F35AF214425 /* PlaybackCoordinator.swift in Sources */,
+				85B6CE2F10136AE702FA7C7A /* Library.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0561E560175A319D59A33517 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+									"DEBUG=1",
+									"$(inherited)",
+								);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		26ACF102046CC8066E04286F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		9EF413DB3DBD18014A85D12C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Jingting2027/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+									"$(inherited)",
+									"@executable_path/Frameworks",
+								);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jingting.player2027;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		ED9AEE398CF12E35157B9F27 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Jingting2027/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+									"$(inherited)",
+									"@executable_path/Frameworks",
+								);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jingting.player2027;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		38B5D8AC19BB70C6D2C06A13 /* Build configuration list for PBXProject "Jingting2027" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0561E560175A319D59A33517 /* Debug */,
+				26ACF102046CC8066E04286F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C648379073406FEDD72AAAA9 /* Build configuration list for PBXNativeTarget "Jingting2027" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9EF413DB3DBD18014A85D12C /* Debug */,
+				ED9AEE398CF12E35157B9F27 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E58584D38AFA97E617219F9A /* Project object */;
+}

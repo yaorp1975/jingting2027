@@ -1,0 +1,76 @@
+name: iOS Build (Jingting2027)
+
+on:
+  push:
+    paths:
+      - 'ios/**'
+      - 'src/renderer/**'
+      - '.github/workflows/ios.yml'
+  pull_request:
+    paths:
+      - 'ios/**'
+      - 'src/renderer/**'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    name: Build unsigned IPA (macOS)
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sync shared web frontend (www)
+        run: node ios/sync-www.js
+
+      - name: Generate Xcode project
+        run: python3 ios/gen_xcodeproj.py
+
+      - name: Validate Info.plist & project references
+        run: |
+          python3 - <<'PY'
+          import plistlib, sys
+          with open('ios/Jingting2027/Info.plist', 'rb') as f:
+              p = plistlib.load(f)
+          assert 'audio' in p.get('UIBackgroundModes', []), 'UIBackgroundModes must contain audio'
+          assert p.get('UIFileSharingEnabled') is True, 'UIFileSharingEnabled must be true'
+          assert p.get('LSSupportsOpeningDocumentsInPlace') is True
+          assert p['CFBundleDisplayName'] == '静听2027'
+          print('Info.plist OK:', p['CFBundleDisplayName'])
+          PY
+          python3 ios/gen_xcodeproj.py --check
+
+      - name: Build Release for device (unsigned)
+        run: |
+          set -o pipefail
+          mkdir -p build/ios
+          xcodebuild \
+            -project ios/Jingting2027.xcodeproj \
+            -scheme Jingting2027 \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/ios/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tee build/ios-build.log | tail -n 40
+
+      - name: Package unsigned IPA
+        run: |
+          APP=build/ios/DerivedData/Build/Products/Release-iphoneos/Jingting2027.app
+          test -d "$APP"
+          rm -rf dist/ios && mkdir -p dist/ios/Payload
+          cp -R "$APP" dist/ios/Payload/Jingting2027.app
+          (cd dist/ios && zip -qry Jingting2027-unsigned.ipa Payload)
+          rm -rf dist/ios/Payload
+          ls -lh dist/ios/Jingting2027-unsigned.ipa
+          unzip -l dist/ios/Jingting2027-unsigned.ipa | head -n 30
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jingting2027-ios-unsigned
+          path: |
+            dist/ios/Jingting2027-unsigned.ipa
+            build/ios-build.log
+          if-no-files-found: error

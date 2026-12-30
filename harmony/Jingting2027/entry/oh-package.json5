@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "静听2027 播放器入口模块",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {}
+}

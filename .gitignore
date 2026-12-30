@@ -1,0 +1,24 @@
+# 依赖与打包产物
+node_modules/
+dist/
+build/*.log
+build/*.log.*
+android/build/
+android-pad/build/
+test/winclick/node_modules/
+*.idsig
+
+# 本地签名密钥（构建脚本会在缺失时自动生成）
+android/keystore/
+*.keystore
+*.jks
+
+# 测试临时输出 / 截图与日志（按需本地生成；仓库只在 docs/images 保留精选截图）
+test/shots/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
